@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship &amp; Placement Application Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <div class="brand">CAREER<span>PULSE</span></div>
+      <div class="status-pill"><span class="dot"></span> PHP Application Portal</div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container shell">
+      <div class="app-card reveal" id="tiltCard">
+        <div class="card-head">
+          <p class="eyebrow">BCSL504 Web Technology Lab &bull; Assignment 2</p>
+          <h1>Internship &amp; Placement Application</h1>
+          <p class="sub">Complete the application form below. Fields marked <span class="req">*</span> are required. On submit, PHP formats and displays your candidate dossier.</p>
+        </div>
+
+        <div class="err-banner" id="errBanner" role="alert" aria-live="polite"></div>
+
+        <form id="appForm" action="submit.php" method="POST" novalidate>
+          <!-- Section 1: Candidate Information -->
+          <fieldset class="group">
+            <legend>01 &bull; Candidate Information</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+                <small class="err" id="err-fullName"></small>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <small class="err" id="err-email"></small>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" required />
+                <small class="err" id="err-phone"></small>
+              </div>
+              <div class="field">
+                <label for="city">Current City <span class="req">*</span></label>
+                <input type="text" id="city" name="city" placeholder="e.g., Bengaluru / Shivamogga" required />
+                <small class="err" id="err-city"></small>
+              </div>
+              <div class="field">
+                <label for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <small class="err" id="err-dob"></small>
+              </div>
+              <div class="field">
+                <span class="lbl">Gender <span class="req">*</span></span>
+                <div class="inline-opts">
+                  <label class="choice"><input type="radio" name="gender" value="Male" /> Male</label>
+                  <label class="choice"><input type="radio" name="gender" value="Female" /> Female</label>
+                  <label class="choice"><input type="radio" name="gender" value="Prefer not to say" /> Other</label>
+                </div>
+                <small class="err" id="err-gender"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 2: Academic Profile -->
+          <fieldset class="group">
+            <legend>02 &bull; Academic Profile</legend>
+            <div class="grid-2">
+              <div class="field full">
+                <label for="college">College / University <span class="req">*</span></label>
+                <input type="text" id="college" name="college" placeholder="Enter your college or university name" required />
+                <small class="err" id="err-college"></small>
+              </div>
+              <div class="field">
+                <label for="degree">Degree &amp; Branch <span class="req">*</span></label>
+                <input type="text" id="degree" name="degree" placeholder="e.g., B.E. Computer Science" required />
+                <small class="err" id="err-degree"></small>
+              </div>
+              <div class="field">
+                <label for="gradYear">Graduation Year <span class="req">*</span></label>
+                <select id="gradYear" name="gradYear" required>
+                  <option value="">-- Select Year --</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                </select>
+                <small class="err" id="err-gradYear"></small>
+              </div>
+              <div class="field">
+                <label for="cgpa">Current CGPA (0 &ndash; 10) <span class="req">*</span></label>
+                <input type="text" id="cgpa" name="cgpa" placeholder="e.g., 7.85" maxlength="5" required />
+                <small class="err" id="err-cgpa"></small>
+              </div>
+              <div class="field">
+                <label for="github">GitHub / LinkedIn URL (Optional)</label>
+                <input type="text" id="github" name="github" placeholder="https://github.com/username" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 3: Role & Skills -->
+          <fieldset class="group">
+            <legend>03 &bull; Role, Skills &amp; Experience</legend>
+            <div class="grid-2">
+              <div class="field">
+                <label for="role">Applying For Role <span class="req">*</span></label>
+                <select id="role" name="role" required>
+                  <option value="">-- Select Role --</option>
+                  <option value="Software Developer Intern">Software Developer Intern</option>
+                  <option value="Frontend Web Developer">Frontend Web Developer</option>
+                  <option value="Backend PHP / Java Developer">Backend PHP / Java Developer</option>
+                  <option value="Data Analyst Intern">Data Analyst Intern</option>
+                  <option value="Full-Stack Developer Trainee">Full-Stack Developer Trainee</option>
+                </select>
+                <small class="err" id="err-role"></small>
+              </div>
+              <div class="field">
+                <span class="lbl">Work Mode Preference <span class="req">*</span></span>
+                <div class="inline-opts">
+                  <label class="choice"><input type="radio" name="workMode" value="On-Site" checked /> On-Site</label>
+                  <label class="choice"><input type="radio" name="workMode" value="Hybrid" /> Hybrid</label>
+                  <label class="choice"><input type="radio" name="workMode" value="Remote" /> Remote</label>
+                </div>
+              </div>
+
+              <div class="field full">
+                <span class="lbl">Key Skills (Select at least one) <span class="req">*</span></span>
+                <div class="pill-grid">
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="Java" /><span>Java</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="Python" /><span>Python</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="C / C++" /><span>C / C++</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="HTML5 / CSS3" /><span>HTML5 / CSS3</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="JavaScript" /><span>JavaScript</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="jQuery" /><span>jQuery</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="PHP" /><span>PHP</span></label>
+                  <label class="skill-pill"><input type="checkbox" name="skills[]" value="DBMS / SQL" /><span>DBMS / SQL</span></label>
+                </div>
+                <small class="err" id="err-skills"></small>
+              </div>
+
+              <div class="field full">
+                <span class="lbl">Prior Internship / Work Experience?</span>
+                <div class="inline-opts">
+                  <label class="choice"><input type="radio" name="hasExp" value="Fresher" checked /> No (Fresher)</label>
+                  <label class="choice"><input type="radio" name="hasExp" value="Experienced" /> Yes, I have experience</label>
+                </div>
+              </div>
+
+              <div class="field full exp-extra" id="expDetails">
+                <label for="company">Company &amp; Role (If Experienced)</label>
+                <input type="text" id="company" name="company" placeholder="e.g., Company Name - Junior Intern" />
+              </div>
+
+              <div class="field full">
+                <div class="lbl-row">
+                  <label for="summary">Why should we hire you? <span class="req">*</span></label>
+                  <span class="count" id="charCount">0 / 300</span>
+                </div>
+                <textarea id="summary" name="summary" rows="3" maxlength="300" placeholder="Write a short pitch highlighting your strengths or best project..." required></textarea>
+                <small class="err" id="err-summary"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="live-bar" id="liveBar">
+            <span>Selected: <strong id="previewRole">No role selected</strong></span>
+            <span>Skills chosen: <strong id="previewCount">0</strong></span>
+          </div>
+
+          <div class="agree-box">
+            <label class="choice">
+              <input type="checkbox" id="declaration" name="declaration" value="Confirmed" />
+              <span>I declare that the information provided in this application is true and accurate. <span class="req">*</span></span>
+            </label>
+            <small class="err" id="err-declaration"></small>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+            <button type="reset" class="btn btn-ghost" id="resetBtn">Reset Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-inner">
+      <p>&copy; 2026 CareerPulse Portal &bull; BCSL504 Web Technology Lab</p>
+      <p>HTML5 &bull; CSS3 &bull; JavaScript &bull; jQuery &bull; PHP</p>
+    </div>
+  </footer>
+</body>
+</html>
